@@ -1,4 +1,3 @@
-# Documento de Visão – Sistema de Gerenciamento de Farmácia
 
 ## 1. Escopo do Projeto
 
@@ -162,9 +161,5 @@ Inicialmente, o sistema será básico e focado nas necessidades essenciais da fa
 - Arquitetura modular e escalável.
 
 ---
-
-## 8. Considerações Finais
-
-Este Documento de Visão consolida as necessidades reais da farmácia, alinhando entrevista, especificação técnica e objetivos acadêmicos do projeto de extensão. O sistema proposto busca simplicidade, utilidade prática e base sólida para evolução futura.
 
 
