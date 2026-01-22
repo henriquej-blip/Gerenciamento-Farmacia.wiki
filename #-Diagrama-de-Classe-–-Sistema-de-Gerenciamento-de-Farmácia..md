@@ -10,10 +10,9 @@ O diagrama contempla o controle de **produtos, estoque, vendas e relatórios**, 
 
 O diagrama de classes apresenta uma visão estrutural do sistema, destacando as entidades centrais do domínio da farmácia e seus relacionamentos. Ele serve como base para a implementação do sistema e para a compreensão do fluxo de dados entre as classes.
 
-*(O diagrama visual será construído posteriormente no draw.io, com base neste catálogo de classes.)*
+<img width="755" height="440" alt="image" src="https://github.com/user-attachments/assets/aca46065-9905-47b2-b6ef-5473529857e9" />
 
 ---
-
 ## 3. Catálogo de Classes
 
 A seguir, apresenta-se a descrição detalhada de cada classe, suas responsabilidades e atributos principais.
@@ -28,7 +27,6 @@ A seguir, apresenta-se a descrição detalhada de cada classe, suas responsabili
 | ItemVenda | Representa os produtos associados a uma venda. | quantidade, precoUnitario |
 | Relatorio | Responsável pela geração de relatórios gerenciais. | tipo, dataGeracao |
 
----
 
 ## 4. Dicionário de Dados
 
@@ -45,19 +43,19 @@ Esta seção detalha os atributos de cada classe, incluindo tipo de dado, descri
 | senha | String | Senha de autenticação. | Obrigatório |
 | perfil | String(30) | Perfil do usuário (Funcionário ou Proprietário). | Obrigatório |
 
----
+
 
 ### Classe: Produto
 
 | Atributo | Tipo | Descrição | Regras/Restrições |
 |--------|------|-----------|------------------|
 | nome | String(100) | Nome do produto ou medicamento. | Obrigatório |
-| preco | Decimal | Preço unitário do produto. | Obrigatório |
+| preco | float| Preço unitário do produto. | Obrigatório |
 | quantidade | Integer | Quantidade em estoque. | Obrigatório |
 | validade | Date | Data de validade do produto. | Obrigatório |
 | categoria | Categoria | Categoria à qual o produto pertence. | Obrigatório |
 
----
+
 
 ### Classe: Categoria
 
@@ -65,7 +63,7 @@ Esta seção detalha os atributos de cada classe, incluindo tipo de dado, descri
 |--------|------|-----------|------------------|
 | nome | String(50) | Nome da categoria do produto. | Obrigatório |
 
----
+
 
 ### Classe: Estoque
 
@@ -73,25 +71,25 @@ Esta seção detalha os atributos de cada classe, incluindo tipo de dado, descri
 |--------|------|-----------|------------------|
 | quantidadeAtual | Integer | Quantidade atual do produto em estoque. | Obrigatório, ≥ 0 |
 
----
+
 
 ### Classe: Venda
 
 | Atributo | Tipo | Descrição | Regras/Restrições |
 |--------|------|-----------|------------------|
 | data | Date | Data da venda. | Obrigatório |
-| valorTotal | Decimal | Valor total da venda. | Obrigatório |
+| valorTotal | float| Valor total da venda. | Obrigatório |
 
----
+
 
 ### Classe: ItemVenda
 
 | Atributo | Tipo | Descrição | Regras/Restrições |
 |--------|------|-----------|------------------|
 | quantidade | Integer | Quantidade do produto vendido. | Obrigatório, > 0 |
-| precoUnitario | Decimal | Preço do produto no momento da venda. | Obrigatório |
+| precoUnitario | float| Preço do produto no momento da venda. | Obrigatório |
 
----
+
 
 ### Classe: Relatorio
 
@@ -99,10 +97,5 @@ Esta seção detalha os atributos de cada classe, incluindo tipo de dado, descri
 |--------|------|-----------|------------------|
 | tipo | String(30) | Tipo de relatório (Estoque ou Financeiro). | Obrigatório |
 | dataGeracao | Date | Data de geração do relatório. | Obrigatório |
-
 ---
-
-## 5. Considerações Finais
-
-Este documento descreve o **modelo conceitual de classes** do Sistema de Gerenciamento de Farmácia, servindo como base para a construção do diagrama UML no draw.io e para a futura implementação do sistema. O modelo foi definido de forma simples, porém consistente, respeitando a realidade da farmácia entrevistada e os princípios da engenharia de software.
 
