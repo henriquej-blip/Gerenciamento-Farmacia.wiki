@@ -141,20 +141,113 @@ Inicialmente, o sistema será básico e focado nas necessidades essenciais da fa
 | Gerar Relatórios | Proprietário | Consulta dados para decisão gerencial. |
 
 ---
+## 7. Diagrama de Classes
 
-## 7. Restrições
+O diagrama de classes apresenta uma visão estrutural do sistema, destacando as entidades centrais do domínio da farmácia e seus relacionamentos. Ele serve como base para a implementação do sistema e para a compreensão do fluxo de dados entre as classes.
 
-### 7.1 Design
+<img width="755" height="440" alt="image" src="https://github.com/user-attachments/assets/aca46065-9905-47b2-b6ef-5473529857e9" />
+
+---
+## 7.1. Catálogo de Classes
+
+A seguir, apresenta-se a descrição detalhada de cada classe, suas responsabilidades e atributos principais.
+
+| Classe | Descrição | Atributos Principais |
+|------|-----------|---------------------|
+| Usuario | Representa os usuários do sistema que interagem com as funcionalidades da farmácia. | nome, email, senha, perfil |
+| Produto | Representa os medicamentos e produtos comercializados pela farmácia. | nome, preco, quantidade, validade, categoria |
+| Categoria | Classifica os produtos em grupos para melhor organização. | nome |
+| Estoque | Controla a quantidade disponível de cada produto. | quantidadeAtual |
+| Venda | Representa uma venda realizada na farmácia. | data, valorTotal |
+| ItemVenda | Representa os produtos associados a uma venda. | quantidade, precoUnitario |
+| Relatorio | Responsável pela geração de relatórios gerenciais. | tipo, dataGeracao |
+
+
+## 7.2. Dicionário de Dados
+
+Esta seção detalha os atributos de cada classe, incluindo tipo de dado, descrição e regras de negócio.
+
+---
+
+### Classe: Usuario
+
+| Atributo | Tipo | Descrição | Regras/Restrições |
+|--------|------|-----------|------------------|
+| nome | String(100) | Nome completo do usuário. | Obrigatório |
+| email | String(100) | Email para acesso ao sistema. | Obrigatório, Único |
+| senha | String | Senha de autenticação. | Obrigatório |
+| perfil | String(30) | Perfil do usuário (Funcionário ou Proprietário). | Obrigatório |
+
+
+
+### Classe: Produto
+
+| Atributo | Tipo | Descrição | Regras/Restrições |
+|--------|------|-----------|------------------|
+| nome | String(100) | Nome do produto ou medicamento. | Obrigatório |
+| preco | float| Preço unitário do produto. | Obrigatório |
+| quantidade | Integer | Quantidade em estoque. | Obrigatório |
+| validade | Date | Data de validade do produto. | Obrigatório |
+| categoria | Categoria | Categoria à qual o produto pertence. | Obrigatório |
+
+
+
+### Classe: Categoria
+
+| Atributo | Tipo | Descrição | Regras/Restrições |
+|--------|------|-----------|------------------|
+| nome | String(50) | Nome da categoria do produto. | Obrigatório |
+
+
+
+### Classe: Estoque
+
+| Atributo | Tipo | Descrição | Regras/Restrições |
+|--------|------|-----------|------------------|
+| quantidadeAtual | Integer | Quantidade atual do produto em estoque. | Obrigatório, ≥ 0 |
+
+
+
+### Classe: Venda
+
+| Atributo | Tipo | Descrição | Regras/Restrições |
+|--------|------|-----------|------------------|
+| data | Date | Data da venda. | Obrigatório |
+| valorTotal | float| Valor total da venda. | Obrigatório |
+
+
+
+### Classe: ItemVenda
+
+| Atributo | Tipo | Descrição | Regras/Restrições |
+|--------|------|-----------|------------------|
+| quantidade | Integer | Quantidade do produto vendido. | Obrigatório, > 0 |
+| precoUnitario | float| Preço do produto no momento da venda. | Obrigatório |
+
+
+
+### Classe: Relatorio
+
+| Atributo | Tipo | Descrição | Regras/Restrições |
+|--------|------|-----------|------------------|
+| tipo | String(30) | Tipo de relatório (Estoque ou Financeiro). | Obrigatório |
+| dataGeracao | Date | Data de geração do relatório. | Obrigatório |
+---
+
+
+## 8. Restrições
+
+### 8.1 Design
 - Interface simples e intuitiva;
 - Compatível com desktop;
 - Foco em usabilidade para usuários leigos em tecnologia.
 
-### 7.2 Segurança
+### 8.2 Segurança
 - Validação de dados;
 - Controle básico de acesso;
 - Integridade das informações de vendas e estoque.
 
-### 7.3 Metodologia
+### 8.3 Metodologia
 - Desenvolvimento incremental;
 - Abordagem Spec-Driven Development (SDD);
 - Uso de TypeScript;
